@@ -12,6 +12,12 @@ LINE = (
 
 
 def main() -> None:
+    # Guard the bounty spec: exactly one line, 1-280 characters. Failing
+    # loudly here is better than silently writing an invalid entry if the
+    # line is ever edited later.
+    assert LINE.strip(), "entry line must not be empty"
+    assert "\n" not in LINE and "\r" not in LINE, "entry must be one line"
+    assert len(LINE) <= 280, f"entry is {len(LINE)} chars, limit is 280"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE + "\n")
